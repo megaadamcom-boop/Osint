@@ -1,0 +1,22 @@
+
+<!doctype html>
+<html>
+<body>
+<h1>OSINT Panel</h1>
+<input id="nick" placeholder="nickname">
+<button onclick="go()">Search</button>
+<div id="out"></div>
+<script>
+async function go(){
+ let f=new FormData();
+ f.append("nick",document.getElementById("nick").value);
+ let r=await fetch("/search",{method:"POST",body:f});
+ let d=await r.json();
+ out.innerHTML=d.map(x=>`
+ <p>${x.platform}: ${x.found?"FOUND":"NO"} 
+ <br>${x.url}
+ <br>Score: ${x.score}</p>`).join("");
+}
+</script>
+</body>
+</html>
